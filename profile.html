@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Expenza</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- 🔹 Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo-dot"></span>Expenza</a>
+      <nav id="navbarLinks" class="links">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html" data-auth="logged-out">Log in</a>
+  <a href="signup.html" class="btn btn-primary" data-auth="logged-out">Sign up</a>
+
+  <!-- Profile Dropdown -->
+  <!-- Profile Dropdown -->
+<div class="dropdown" data-auth="logged-in">
+  <button class="dropbtn active">Profile ▾</button>
+  <div class="dropdown-content">
+    <span class="muted">Signed in as <b id="userEmail"></b></span>
+    <hr>
+    <label>
+      <span>Update Email</span>
+      <input id="newEmail" type="email" placeholder="Enter new email" />
+      <button type="button" id="updateEmailBtn" class="btn btn-primary">Update</button>
+    </label>
+    <hr>
+    <label>
+      <span>Change Password</span>
+      <input id="currentPassword" type="password" placeholder="Current password" />
+      <input id="newPassword" type="password" placeholder="New password" />
+      <input id="confirmPassword" type="password" placeholder="Confirm password" />
+      <button type="button" id="changePasswordBtn" class="btn btn-secondary">Change</button>
+    </label>
+    <hr>
+    <button class="btn btn-ghost" id="logoutBtn">Log out</button>
+  </div>
+</div>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 🔹 Main Dashboard -->
+  <main class="container dashboard">
+    
+    <!-- Welcome -->
+   <section class="welcome glass">
+  <div>
+    <h1>Hi, <span id="userName">User</span> 👋</h1>
+    
+
+  </div>
+
+  <div class="quick-actions">
+    <button id="exportJsonBtn" class="btn btn-secondary">Export JSON</button>
+    <button id="clearAllBtn" class="btn btn-ghost">Clear My Data</button>
+  </div>
+</section>
+
+
+    </section>
+
+    <!-- Stats -->
+    <section class="cards">
+      <div class="card glass">
+        <h3>This Month</h3>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Total Spent</div>
+            <div class="stat-value" id="dashSpent">₹0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Entries</div>
+            <div class="stat-value" id="dashEntries">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Top Category</div>
+            <div class="stat-value" id="dashTopCat">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card glass">
+        <h3>Add Expense</h3>
+        <form id="expenseForm" class="grid-2 mt-8">
+          <label>
+            <span>Title</span>
+            <input id="exTitle" required placeholder="e.g. Lunch"/>
+          </label>
+          <label>
+            <span>Amount (₹)</span>
+            <input id="exAmount" required type="number" min="1" step="1" placeholder="500"/>
+          </label>
+          <label>
+            <span>Category</span>
+            <select id="exCategory">
+              <option>Food</option>
+              <option>Transport</option>
+              <option>Shopping</option>
+              <option>Bills</option>
+              <option>Entertainment</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            <span>Date</span>
+            <input id="exDate" type="date"/>
+          </label>
+          <label class="full">
+            <span>Notes</span>
+            <input id="exNote" placeholder="Optional"/>
+          </label>
+          <button class="btn btn-primary full" type="submit">Add Expense</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Expense Table -->
+    <section class="card glass">
+      <div class="table-toolbar">
+        <input id="searchInput" placeholder="Search title or notes..."/>
+        <select id="filterCategory">
+          <option value="">All categories</option>
+          <option>Food</option>
+          <option>Transport</option>
+          <option>Shopping</option>
+          <option>Bills</option>
+          <option>Entertainment</option>
+          <option>Other</option>
+        </select>
+        <input type="month" id="filterMonth"/>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" id="expensesTable">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Date</th>
+              <th class="right">Amount</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="expensesTbody">
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🔹 Footer -->
+  <footer class="site-footer">
+    <div class="container subfoot">© <span id="year"></span> Expenza</div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>

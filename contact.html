@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Expenza</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo-dot"></span>Expenza</a>
+      <nav id="navbarLinks" class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="login.html" data-auth="logged-out">Log in</a>
+        <a href="signup.html" class="btn btn-primary" data-auth="logged-out">Sign up</a>
+        <a href="profile.html" data-auth="logged-in">Profile</a>
+        <button class="btn btn-ghost" id="logoutBtn" data-auth="logged-in">Log out</button>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container page">
+    <h1>Contact</h1>
+    <p>This is a demo project. Replace this with your contact details or form.</p>
+    <div class="card glass">
+      <p><strong>Email:</strong> hello@example.com</p>
+      <p><strong>Phone:</strong> +91 90000 00000</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container subfoot">© <span id="year"></span> Expenza</div>
+  </footer>
+</body>
+</html>

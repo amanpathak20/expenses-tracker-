@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expenses Tracker — Home</title>
+  <link rel="stylesheet" href="style.css"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo-dot"></span>Expenza</a>
+      <nav id="navbarLinks" class="links">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" data-auth="logged-out">Log in</a>
+        <a href="signup.html" class="btn btn-primary" data-auth="logged-out">Sign up</a>
+        <a href="profile.html" data-auth="logged-in">Profile</a>
+        <button class="btn btn-ghost" id="logoutBtn" data-auth="logged-in">Log out</button>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-text">
+        <h1>Track your money. <span class="grad">Own your month.</span></h1>
+    <p>Track every expense effortlessly—your data stays on your device, with optional signup for a personal touch</p>
+        <div class="hero-cta">
+          <a href="signup.html" class="btn btn-primary">Get Started</a>
+          <a href="profile.html" class="btn btn-secondary">Open Dashboard</a>
+        </div>
+        
+      </div>
+      <div class="hero-card glass">
+        <div class="card-head">
+          <h3>This Month</h3>
+          <span id="homeMonthName"></span>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-label">Spent</div>
+            <div class="stat-value" id="homeSpent">₹0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Entries</div>
+            <div class="stat-value" id="homeEntries">0</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Top Category</div>
+            <div class="stat-value" id="homeTopCat">—</div>
+          </div>
+        </div>
+        <a class="btn btn-secondary w-full mt-16" href="profile.html">Go to Dashboard →</a>
+      </div>
+    </section>
+<section class="container grid-3 features">
+  <div class="feature glass">
+    <h3>Budget Planner</h3>
+    <p>Set monthly budgets and get alerts when you overspend.</p>
+  </div>
+  <div class="feature glass">
+    <h3>Detailed Reports</h3>
+    <p>Visualize income & expenses with clear charts and summaries.</p>
+  </div>
+  <div class="feature glass">
+    <h3>Smart Reminders</h3>
+    <p>Get notified for bill payments and recurring expenses.</p>
+  </div>
+</section>
+
+
+  </main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <!-- Brand -->
+    <div>
+      <div class="brand brand-sm">
+        <span class="logo-dot"></span> Expenza
+      </div>
+      <p class="muted">A tiny, beautiful expenses tracker for your browser.</p>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="profile.html">Dashboard</a>
+    </div>
+
+    <!-- Account -->
+    <div class="footer-links">
+      <h4>Account</h4>
+      <a href="login.html">Log in</a>
+      <a href="signup.html">Sign up</a>
+    </div>
+
+    <!-- Social -->
+    <div class="footer-links social">
+      <h4>Follow Us</h4>
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+    </div>
+  </div>
+
+  <!-- Bottom -->
+  <div class="container subfoot">
+    <p>© <span id="year"></span> Expenza | Made with ❤️ in India</p>
+  </div>
+</footer>
+
+<!-- Font Awesome CDN (add in head) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</body>
+</html>

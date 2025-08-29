@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Log in — Expenza</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="logo-dot"></span>Expenza</a>
+      <nav id="navbarLinks" class="links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="login.html" class="active" data-auth="logged-out">Log in</a>
+        <a href="signup.html" class="btn btn-primary" data-auth="logged-out">Sign up</a>
+        <a href="profile.html" data-auth="logged-in">Profile</a>
+        <button class="btn btn-ghost" id="logoutBtn" data-auth="logged-in">Log out</button>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container auth">
+    <div class="auth-card glass">
+      <h1>Welcome back</h1>
+      <form id="loginForm">
+        <label>
+          <span>Email</span>
+          <input type="email" id="loginEmail" required placeholder="you@example.com"/>
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" id="loginPassword" required placeholder="••••••••"/>
+        </label>
+
+        <button type="submit" class="btn btn-primary w-full mt-12">Log in</button>
+
+        <p class="muted mt-8">
+          No account? <a href="signup.html">Sign up</a> | 
+          <a href="forgot-password.html">Forgot password?</a>
+        </p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container subfoot">© <span id="year"></span> Expenza</div>
+  </footer>
+</body>
+</html>
